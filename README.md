@@ -6,7 +6,7 @@
 
 ### 一、项目简介
 
-ProxyArea 是 FasterEdge 生态中的轻量级 REST 兼容 HTTP 转发器,纯 Go 标准库实现,当前版本 `1.0.20261123`。
+ProxyArea 是 FasterEdge 生态中的轻量级 REST 兼容 HTTP 转发器,纯 Go 标准库实现,当前版本 `1.0.20261224`。
 
 - 提供 `/get`、`/post`、`/put`、`/patch`、`/delete`、`/head`、`/options`、`/proxy`、`/healthz` 等固定路由,所有路由、所有方法按字节保留业务 body。
 - 控制字段来源 query / 显式 JSON envelope / form,认证优先级 `Authorization: Bearer` → `X-Proxy-Key` → query → envelope → form。
@@ -177,4 +177,4 @@ go test -cover ./...
 
 完整手工示例见 [test_usage.md](test_usage.md),配套上游:`go run ./examples/testserver -addr=:8081`。
 
-本机实测（go1.27.4 / windows/amd64，2026-11-23）：`gofmt -l` 无输出，`go vet ./...` 通过，`go test ./...` 通过（107 个用例）。保留段判定由 `TestClassifyIPBlocksReservedRanges`、`TestClassifyIPNormalizesIPv4Mapped`、`TestPrivateTargetRejectedOnAllPaths`（forward 与 CONNECT 两条路径）、`TestRedirectHopRechecksResolvedIP`（逐跳重定向）与 `TestAllowPrivateNetsDoesNotOpenReservedRanges` 覆盖。
+本机实测（go1.27.5 / windows/amd64，2026-12-24）：`gofmt -l` 无输出，`go vet ./...` 通过，`go test ./...` 通过（107 个用例）。保留段判定由 `TestClassifyIPBlocksReservedRanges`、`TestClassifyIPNormalizesIPv4Mapped`、`TestPrivateTargetRejectedOnAllPaths`（forward 与 CONNECT 两条路径）、`TestRedirectHopRechecksResolvedIP`（逐跳重定向）与 `TestAllowPrivateNetsDoesNotOpenReservedRanges` 覆盖。

@@ -6,7 +6,7 @@
 
 ### 1. Introduction
 
-ProxyArea is a lightweight REST-compatible HTTP forwarder in the FasterEdge ecosystem, implemented with the pure Go standard library. Current version `1.0.20261123`.
+ProxyArea is a lightweight REST-compatible HTTP forwarder in the FasterEdge ecosystem, implemented with the pure Go standard library. Current version `1.0.20261224`.
 
 - Provides fixed routes `/get`, `/post`, `/put`, `/patch`, `/delete`, `/head`, `/options`, `/proxy`, `/healthz`; all routes and all methods preserve the business body byte-for-byte.
 - Control fields come from query / explicit JSON envelope / form; the auth precedence is `Authorization: Bearer` → `X-Proxy-Key` → query → envelope → form.
@@ -177,4 +177,4 @@ go test -cover ./...
 
 完整手工示例见 [test_usage.md](test_usage.md),配套上游:`go run ./examples/testserver -addr=:8081`。
 
-Measured locally (go1.27.4 / windows/amd64, 2026-11-23): `gofmt -l` prints nothing, `go vet ./...` passes, `go test ./...` passes (107 tests). Reserved-range classification is covered by `TestClassifyIPBlocksReservedRanges`, `TestClassifyIPNormalizesIPv4Mapped`, `TestPrivateTargetRejectedOnAllPaths` (forward and CONNECT paths), `TestRedirectHopRechecksResolvedIP` (per-hop redirect) and `TestAllowPrivateNetsDoesNotOpenReservedRanges`.
+Measured locally (go1.27.5 / windows/amd64, 2026-12-24): `gofmt -l` prints nothing, `go vet ./...` passes, `go test ./...` passes (107 tests). Reserved-range classification is covered by `TestClassifyIPBlocksReservedRanges`, `TestClassifyIPNormalizesIPv4Mapped`, `TestPrivateTargetRejectedOnAllPaths` (forward and CONNECT paths), `TestRedirectHopRechecksResolvedIP` (per-hop redirect) and `TestAllowPrivateNetsDoesNotOpenReservedRanges`.
